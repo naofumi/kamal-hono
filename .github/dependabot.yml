@@ -1,5 +1,7 @@
 version: 2
 updates:
+  # One version-update pull request per ecosystem, majors included.
+  # Security updates stay ungrouped.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -7,6 +9,11 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    groups:
+      npm:
+        applies-to: version-updates
+        patterns:
+          - "*"
   - package-ecosystem: docker
     directory: /
     schedule:
@@ -14,6 +21,11 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    groups:
+      docker:
+        applies-to: version-updates
+        patterns:
+          - "*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -21,3 +33,8 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Tokyo
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
